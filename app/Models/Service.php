@@ -12,6 +12,8 @@ class Service extends Model
         'nama_layanan',
         'slug',
         'image',
+        'demo_url',
+        'demo_deskripsi',
         'deskripsi_singkat',
         'deskripsi_lengkap',
         'icon',

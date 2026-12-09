@@ -290,6 +290,20 @@
             </div>
 
             <div class="form-group full-width">
+                <label class="form-label">URL Demo / Produk Live (Opsional)</label>
+                <input type="url" name="demo_url" id="demo_url" class="form-control" value="{{ old('demo_url') }}" placeholder="https://contoh-demo.com" maxlength="255">
+                <small style="display:block; margin-top:6px; font-size:11.5px; color:#94a3b8;">Jika diisi, halaman detail layanan menampilkan tombol "Coba Demo" yang membuka alamat ini di tab baru.</small>
+                @error('demo_url')<small style="display:block; margin-top:6px; font-size:12px; color:#fca5a5;">{{ $message }}</small>@enderror
+            </div>
+
+            <div class="form-group full-width">
+                <label class="form-label">Penjelasan Singkat Demo (Opsional)</label>
+                <textarea name="demo_deskripsi" class="form-control" rows="3" maxlength="500" placeholder="Jelaskan singkat produk/demo yang ditautkan.">{{ old('demo_deskripsi') }}</textarea>
+                <small style="display:block; margin-top:6px; font-size:11.5px; color:#94a3b8;">Tampil di atas tombol "Coba Demo" pada halaman detail. Maksimal 500 karakter.</small>
+                @error('demo_deskripsi')<small style="display:block; margin-top:6px; font-size:12px; color:#fca5a5;">{{ $message }}</small>@enderror
+            </div>
+
+            <div class="form-group full-width">
                 <label class="form-label">Deskripsi Singkat</label>
                 <textarea name="deskripsi_singkat" class="form-control" rows="3">{{ old('deskripsi_singkat') }}</textarea>
             </div>

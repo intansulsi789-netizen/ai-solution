@@ -1152,6 +1152,68 @@
             color: #000;
         }
 
+        /* Kotak demo / produk live (hanya tampil jika demo_url diisi) */
+        .demo-intro {
+            margin-top: 28px;
+            max-width: 520px;
+        }
+        .demo-intro-label {
+            display: inline-block;
+            font-size: 11px; font-weight: 700;
+            letter-spacing: 1.5px; text-transform: uppercase;
+            color: var(--cyan-neon);
+            margin-bottom: 8px;
+        }
+        .demo-intro-text {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--text-muted);
+            padding-left: 14px;
+            border-left: 2px solid rgba(0, 212, 255, 0.45);
+            margin: 0 0 20px;
+        }
+        html[data-theme="light"] .demo-intro-text {
+            color: #334155;
+            border-left-color: rgba(2, 132, 199, 0.45);
+        }
+        @media (max-width: 1024px) {
+            .demo-intro { margin-left: auto; margin-right: auto; }
+            .demo-intro-text { padding-left: 0; border-left: 0; }
+        }
+        .btn-demo {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 12px 26px;
+            border-radius: 100px;
+            border: 1px solid rgba(0, 212, 255, 0.45);
+            background: rgba(0, 212, 255, 0.08);
+            color: var(--cyan-neon);
+            font-weight: 700; font-size: 15px;
+            text-decoration: none;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease, background 0.3s ease;
+        }
+        .btn-demo:hover {
+            transform: translateY(-2px);
+            background: rgba(0, 212, 255, 0.16);
+            box-shadow: 0 6px 24px rgba(0, 212, 255, 0.3);
+        }
+        .btn-demo:focus-visible {
+            outline: 2px solid var(--cyan-neon);
+            outline-offset: 3px;
+        }
+        .btn-demo-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.25);
+        }
+        html[data-theme="light"] .btn-demo {
+            border-color: rgba(2, 132, 199, 0.4);
+            background: rgba(2, 132, 199, 0.06);
+        }
+        html[data-theme="light"] .btn-demo:hover {
+            background: rgba(2, 132, 199, 0.12);
+            box-shadow: 0 6px 20px rgba(2, 132, 199, 0.2);
+        }
+
         @keyframes fadeUp {
             from { opacity: 0; transform: translateY(30px); }
             to { opacity: 1; transform: translateY(0); }
@@ -1778,6 +1840,23 @@
                 </div>
                 <h1 class="detail-title">{{ $service['title'] }}</h1>
                 <p class="detail-desc">{{ $service['desc'] }}</p>
+                @if(!empty($service['demo_url']))
+                <div class="demo-intro">
+                @if(!empty($service['demo_deskripsi']))
+                <span class="demo-intro-label">Contoh Penerapan</span>
+                <p class="demo-intro-text">{{ $service['demo_deskripsi'] }}</p>
+                @endif
+                <a href="{{ $service['demo_url'] }}" class="btn-demo" target="_blank" rel="noopener noreferrer">
+                    <span class="btn-demo-dot" aria-hidden="true"></span>
+                    Coba Demo Langsung
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                        <polyline points="15 3 21 3 21 9"></polyline>
+                        <line x1="10" y1="14" x2="21" y2="3"></line>
+                    </svg>
+                </a>
+                </div>
+                @endif
             </div>
             <!-- Dynamic Image -->
             <div class="detail-image-wrap">

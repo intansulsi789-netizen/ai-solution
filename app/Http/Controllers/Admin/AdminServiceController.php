@@ -30,9 +30,13 @@ class AdminServiceController extends Controller
             'nomor'             => 'nullable|integer',
             'icon'              => 'nullable|string',
             'image'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'demo_url'          => 'nullable|url:http,https|max:255',
+            'demo_deskripsi'    => 'nullable|string|max:500',
             'deskripsi_singkat' => 'nullable|string',
             'deskripsi_lengkap' => 'nullable|string',
             'is_active'         => 'boolean',
+        ], [
+            'demo_url.url' => 'URL demo harus berupa alamat lengkap yang diawali http:// atau https://.',
         ]);
 
         $data = $request->all();
@@ -68,8 +72,12 @@ class AdminServiceController extends Controller
             'nomor'             => 'nullable|integer',
             'icon'              => 'nullable|string',
             'image'             => 'nullable|image|mimes:jpeg,png,jpg,webp|max:5120',
+            'demo_url'          => 'nullable|url:http,https|max:255',
+            'demo_deskripsi'    => 'nullable|string|max:500',
             'deskripsi_singkat' => 'nullable|string',
             'deskripsi_lengkap' => 'nullable|string',
+        ], [
+            'demo_url.url' => 'URL demo harus berupa alamat lengkap yang diawali http:// atau https://.',
         ]);
 
         $data = $request->all();

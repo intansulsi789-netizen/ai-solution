@@ -15,16 +15,19 @@ class ServiceSeeder extends Seeder
                 'title' => 'AI Chatbot / AI Assistant',
                 'icon' => 'M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z',
                 'desc' => 'Asisten virtual cerdas yang memahami konteks dan memberikan respon natural untuk klien 24/7.',
+                'demo_url' => 'https://jogpro.duckdns.org/',
+                'demo_deskripsi' => 'Enterprise AI adalah asisten AI internal untuk perusahaan. Karyawan cukup bertanya dengan bahasa sehari-hari, lalu AI menjawab dari SOP, kebijakan, dan dokumen perusahaan, lengkap dengan dokumen dan halaman sumbernya.',
                 'solutions' => [
-                    ['title' => 'Integrasi Multikanal', 'desc' => 'Terhubung langsung ke platform populer seperti WhatsApp, web, dan media sosial tanpa hambatan.'],
-                    ['title' => 'Respon Natural', 'desc' => 'Menggunakan pemrosesan bahasa alami terkini untuk menghasilkan percakapan yang sangat luwes dan manusiawi.'],
-                    ['title' => 'Serah Terima Agen', 'desc' => 'Mampu mendeteksi secara otomatis dan mengalihkan pertanyaan kompleks ke agen manusia yang tepat.'],
-                    ['title' => 'Analisis Percakapan', 'desc' => 'Merekam, merangkum, dan menganalisis pola pertanyaan pelanggan secara real-time untuk wawasan bisnis.'],
+                    ['title' => 'Jawaban Bersumber', 'desc' => 'Setiap jawaban mencantumkan dokumen, halaman, dan bagian asalnya. Klik sumbernya untuk membaca teks aslinya.'],
+                    ['title' => 'Unggah & Indeks Otomatis', 'desc' => 'Unggah PDF, DOCX, atau TXT hingga 100 MB. Sistem membaca dan mengindeksnya sendiri agar siap ditanyakan ke AI.'],
+                    ['title' => 'Akses per Unit Kerja', 'desc' => 'Dokumen bisa dikunci untuk unit kerja tertentu. AI hanya menjawab dari dokumen yang boleh dilihat penanya.'],
+                    ['title' => 'Pengumuman & Kotak Masuk', 'desc' => 'Admin mengirim pengumuman dan bacaan wajib, memantau siapa yang sudah membaca, dan membalas pesan karyawan.'],
                 ],
                 'benefits' => [
-                    'Meningkatkan kepuasan pelanggan dengan respon instan 24 jam.',
-                    'Memahami bahasa natural dan konteks untuk percakapan yang lebih manusiawi.',
-                    'Terintegrasi dengan sistem CRM untuk eskalasi masalah otomatis.'
+                    'Karyawan menemukan jawaban soal kebijakan, SOP, dan handbook dalam hitungan detik tanpa membuka dokumen satu per satu.',
+                    'Jawaban hanya diambil dari dokumen perusahaan. Jika informasinya tidak ada, AI mengatakannya alih-alih mengarang.',
+                    'Peran admin dan karyawan, jabatan, serta log aktivitas menjaga akses dokumen tetap terkendali dan bisa diaudit.',
+                    'Riwayat chat tersimpan, antarmuka tersedia dalam Bahasa Indonesia dan Inggris, dan nyaman dipakai di desktop maupun ponsel.'
                 ]
             ],
             [
@@ -297,6 +300,8 @@ class ServiceSeeder extends Seeder
                     'benefits' => $s['benefits']
                 ]),
                 'icon' => $s['icon'],
+                'demo_url' => $s['demo_url'] ?? null,
+                'demo_deskripsi' => $s['demo_deskripsi'] ?? null,
                 'is_active' => true,
                 'created_at' => now(),
                 'updated_at' => now(),

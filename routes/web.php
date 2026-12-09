@@ -132,6 +132,8 @@ Route::get('/layanan/{slug}', function ($slug) {
         'icon'               => $s->icon,
         'image'              => $s->image_url,
         'has_uploaded_image' => $s->has_uploaded_image,
+        'demo_url'           => $s->demo_url,
+        'demo_deskripsi'     => $s->demo_deskripsi,
         'desc'               => $s->deskripsi_singkat,
         'solutions'          => $lengkap['solutions'] ?? [],
         'benefits'           => $lengkap['benefits'] ?? [],
