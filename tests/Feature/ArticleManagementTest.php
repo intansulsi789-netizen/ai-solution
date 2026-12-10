@@ -219,16 +219,14 @@ class ArticleManagementTest extends TestCase
         $responseFile->assertSessionHasErrors(['gambar']);
     }
 
-    public function test_homepage_displays_maximum_three_published_articles_and_has_all_articles_button()
+    public function test_homepage_has_no_article_section_and_links_wawasan_to_articles_page()
     {
         $response = $this->get('/');
         $response->assertStatus(200);
-        $response->assertSee('Lihat Semua Artikel');
-        $response->assertSee(route('articles.index'));
-
-        $homepageArticles = $response->viewData('homepageArticles');
-        $this->assertNotNull($homepageArticles);
-        $this->assertLessThanOrEqual(3, count($homepageArticles));
+        $response->assertDontSee('<section id="wawasan"', false);
+        $response->assertDontSee('Lihat Semua Artikel');
+        $response->assertSee('href="/wawasan"', false);
+        $response->assertDontSee('href="/#wawasan"', false);
     }
 
     public function test_wawasan_index_page_displays_all_published_articles_with_pagination()
@@ -247,7 +245,7 @@ class ArticleManagementTest extends TestCase
         }
     }
 
-    public function test_newly_published_article_from_admin_automatically_appears_in_wawasan_and_homepage()
+    public function test_newly_published_article_from_admin_automatically_appears_in_wawasan()
     {
         $uniqueSlug = 'artikel-integrasi-ai-terbaru-' . time();
         $payload = [
@@ -272,13 +270,7 @@ class ArticleManagementTest extends TestCase
         $wawasanResponse->assertSee('Artikel Integrasi AI Terbaru Otomatis');
         $wawasanResponse->assertSee(route('article.detail', ['slug' => $uniqueSlug]));
 
-        // 3. Cek apakah langsung muncul di halaman utama (karena merupakan artikel terbaru teratas)
-        $homeResponse = $this->get('/');
-        $homeResponse->assertStatus(200);
-        $homeResponse->assertSee('Artikel Integrasi AI Terbaru Otomatis');
-        $homeResponse->assertSee(route('article.detail', ['slug' => $uniqueSlug]));
-
-        // 4. Cek apakah halaman detailnya dapat dibuka dengan status 200
+        // 3. Cek apakah halaman detailnya dapat dibuka dengan status 200
         $detailResponse = $this->get('/wawasan/' . $uniqueSlug);
         $detailResponse->assertStatus(200);
         $detailResponse->assertSee('Artikel Integrasi AI Terbaru Otomatis');

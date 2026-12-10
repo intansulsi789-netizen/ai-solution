@@ -1283,8 +1283,10 @@
             100% { transform: rotate(360deg); }
         }
     </style>
+    @include('partials.page-loader', ['part' => 'head'])
 </head>
 <body>
+@include('partials.page-loader', ['part' => 'body'])
 
     <!-- Futuristic Ambient Background Scene -->
     <div class="wawasan-bg-scene" aria-hidden="true">

@@ -1767,8 +1767,10 @@
             }
         }
     </style>
+    @include('partials.page-loader', ['part' => 'head'])
 </head>
 <body>
+@include('partials.page-loader', ['part' => 'body'])
 
     <!-- Navbar -->
     <nav class="navbar">

@@ -24,6 +24,7 @@ class ExampleTest extends TestCase
         $response->assertStatus(200);
         $response->assertSee('href="/#layanan"', false);
         $response->assertSee('<section id="layanan" class="services-section">', false);
-        $response->assertSee('Solusi AI yang Dirancang untuk Kebutuhan Anda');
+        $response->assertSee('Jelajahi Layanan Kami');
+        $response->assertDontSee('Solusi AI yang Dirancang untuk Kebutuhan Anda');
     }
 }

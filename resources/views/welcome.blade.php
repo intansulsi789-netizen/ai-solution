@@ -67,6 +67,11 @@
         document.documentElement.setAttribute('data-theme', 'dark');
     </script>
 
+    @include('partials.page-loader', ['part' => 'head'])
+
+    {{-- Gambar hero ada di layar pertama: unduh sedini mungkin --}}
+    <link rel="preload" as="image" fetchpriority="high" href="{{ isset($cmsHomepage) && $cmsHomepage->hero_background ? asset('storage/' . $cmsHomepage->hero_background) : '/images/ai-hero-bg.jpg' }}">
+
     <style>
         /* ==========================================
            RESET & BASE
@@ -5358,6 +5363,7 @@
     </style>
 </head>
 <body>
+@include('partials.page-loader', ['part' => 'body'])
 
 <!-- ==========================================
      HERO SECTION (Full Screen)
@@ -5428,7 +5434,7 @@
                 <a href="/#konsultasi" id="nav-kontak" style="display:inline-flex;align-items:center;gap:6px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>Kontak</a>
             </li>
             <li><a href="/#tentang" id="nav-tentang">Tentang Kami</a></li>
-            <li><a href="/#wawasan" id="nav-wawasan">Wawasan</a></li>
+            <li><a href="/wawasan" id="nav-wawasan">Wawasan</a></li>
         </ul>
 
         <!-- Nav right: search + cta -->
@@ -5459,7 +5465,7 @@
         <a href="/#layanan" role="menuitem">Layanan</a>
         <a href="/#konsultasi" role="menuitem">Kontak</a>
         <a href="/#tentang" role="menuitem">Tentang Kami</a>
-        <a href="/#wawasan" role="menuitem">Wawasan Bisnis</a>
+        <a href="/wawasan" role="menuitem">Wawasan Bisnis</a>
 
     </div>
 
@@ -5664,121 +5670,6 @@
     <div class="services-ambient-glow-2"></div>
     <div class="services-grid-mesh"></div>
     <div id="jasa"></div>
-    <div class="services-header-wrapper">
-        <div class="services-header-decor" aria-hidden="true">
-            <!-- LEFT SIDE HUD -->
-            <div class="services-hud services-hud-left">
-                <!-- Floating Telemetry Glass Card -->
-                <div class="hud-telemetry-badge">
-                    <div class="hud-telemetry-status">
-                        <span class="hud-status-dot"></span>
-                        <span class="hud-status-text">NEURAL_CORE // v2.8</span>
-                    </div>
-                    <div class="hud-telemetry-metric">
-                        <span class="hud-metric-label">CLUSTER</span>
-                        <span class="hud-metric-val">16 NODES</span>
-                    </div>
-                    <div class="hud-telemetry-bar"><div class="hud-bar-fill"></div></div>
-                </div>
-
-                <!-- Cyber HUD Ring & Scanner Widget SVG -->
-                <svg class="hud-scanner-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Corner Brackets -->
-                    <path d="M10,40 L10,10 L40,10" stroke="rgba(0, 212, 255, 0.45)" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M230,40 L230,10 L200,10" stroke="rgba(0, 212, 255, 0.45)" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M10,200 L10,230 L40,230" stroke="rgba(0, 212, 255, 0.45)" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M230,200 L230,230 L200,230" stroke="rgba(0, 212, 255, 0.45)" stroke-width="1.5" stroke-linecap="round"/>
-
-                    <!-- Outer Dashed Rotating Ring -->
-                    <circle class="hud-ring-outer" cx="120" cy="120" r="88" stroke="rgba(0, 212, 255, 0.4)" stroke-width="1.5" stroke-dasharray="14 10" stroke-linecap="round"/>
-                    
-                    <!-- Mid Segmented Ring (Purple) -->
-                    <circle class="hud-ring-mid" cx="120" cy="120" r="68" stroke="rgba(167, 139, 250, 0.45)" stroke-width="2" stroke-dasharray="40 20 8 20" stroke-linecap="round"/>
-                    
-                    <!-- Inner Glowing Ring -->
-                    <circle class="hud-ring-inner" cx="120" cy="120" r="46" stroke="rgba(0, 212, 255, 0.55)" stroke-width="1.5" stroke-dasharray="6 6"/>
-                    
-                    <!-- Center Crosshair & Core Node -->
-                    <line x1="120" y1="92" x2="120" y2="148" stroke="rgba(0, 212, 255, 0.4)" stroke-width="1"/>
-                    <line x1="92" y1="120" x2="148" y2="120" stroke="rgba(0, 212, 255, 0.4)" stroke-width="1"/>
-                    <circle cx="120" cy="120" r="14" fill="rgba(0, 212, 255, 0.12)" stroke="rgba(0, 212, 255, 0.7)" stroke-width="1.5"/>
-                    <circle class="hud-center-node" cx="120" cy="120" r="5" fill="#00d4ff"/>
-                    <circle class="hud-center-node-glow" cx="120" cy="120" r="10" fill="rgba(0, 212, 255, 0.35)"/>
-                </svg>
-
-                <!-- Horizontal Laser Beam with Data Ticks -->
-                <div class="hud-vertical-laser">
-                    <div class="hud-laser-line"></div>
-                    <div class="hud-laser-runner"></div>
-                    <div class="hud-laser-ticks">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-            </div>
-
-            <!-- RIGHT SIDE HUD -->
-            <div class="services-hud services-hud-right">
-                <!-- Floating Telemetry Glass Card -->
-                <div class="hud-telemetry-badge hud-telemetry-badge-alt">
-                    <div class="hud-telemetry-status">
-                        <span class="hud-status-dot hud-status-dot-purple"></span>
-                        <span class="hud-status-text">AI_PIPELINE // ACTIVE</span>
-                    </div>
-                    <div class="hud-telemetry-metric">
-                        <span class="hud-metric-label">LATENCY</span>
-                        <span class="hud-metric-val">&lt; 12MS · 99.9%</span>
-                    </div>
-                    <div class="hud-telemetry-bar hud-bar-purple"><div class="hud-bar-fill hud-bar-fill-purple"></div></div>
-                </div>
-
-                <!-- Cyber Hexagonal Matrix & Target Reticle SVG -->
-                <svg class="hud-scanner-svg" viewBox="0 0 240 240" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Corner Brackets -->
-                    <path d="M10,40 L10,10 L40,10" stroke="rgba(167, 139, 250, 0.45)" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M230,40 L230,10 L200,10" stroke="rgba(167, 139, 250, 0.45)" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M10,200 L10,230 L40,230" stroke="rgba(167, 139, 250, 0.45)" stroke-width="1.5" stroke-linecap="round"/>
-                    <path d="M230,200 L230,230 L200,230" stroke="rgba(167, 139, 250, 0.45)" stroke-width="1.5" stroke-linecap="round"/>
-
-                    <!-- Outer Hexagon Tech Shell -->
-                    <polygon class="hud-hex-outer" points="120,28 198,73 198,167 120,212 42,167 42,73" stroke="rgba(124, 58, 237, 0.4)" stroke-width="1.5" stroke-dasharray="16 8"/>
-
-                    <!-- Mid Orbital Ring -->
-                    <circle class="hud-ring-outer" cx="120" cy="120" r="72" stroke="rgba(0, 212, 255, 0.45)" stroke-width="1.5" stroke-dasharray="24 16"/>
-
-                    <!-- Inner Hexagon -->
-                    <polygon points="120,55 176,87 176,153 120,185 64,153 64,87" stroke="rgba(0, 212, 255, 0.4)" stroke-width="1.2"/>
-
-                    <!-- Center Target Node & Crosshairs -->
-                    <line x1="78" y1="120" x2="162" y2="120" stroke="rgba(167, 139, 250, 0.5)" stroke-width="1"/>
-                    <line x1="120" y1="78" x2="120" y2="162" stroke="rgba(167, 139, 250, 0.5)" stroke-width="1"/>
-                    <circle cx="120" cy="120" r="14" fill="rgba(124, 58, 237, 0.15)" stroke="rgba(167, 139, 250, 0.7)" stroke-width="1.5"/>
-                    <circle class="hud-center-node-purple" cx="120" cy="120" r="5" fill="#a78bfa"/>
-                    <circle class="hud-center-node-glow-purple" cx="120" cy="120" r="10" fill="rgba(167, 139, 250, 0.35)"/>
-                </svg>
-
-                <!-- Horizontal Laser Beam with Data Ticks -->
-                <div class="hud-vertical-laser hud-laser-purple">
-                    <div class="hud-laser-line"></div>
-                    <div class="hud-laser-runner hud-runner-purple"></div>
-                    <div class="hud-laser-ticks">
-                        <span></span><span></span><span></span><span></span><span></span>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div class="jasa-header">
-            <div class="jasa-badge">LAYANAN AI</div>
-            <h1 class="jasa-title">Solusi AI yang Dirancang untuk Kebutuhan Anda</h1>
-            <p class="jasa-subtitle">Kami membantu merancang dan menerapkan solusi berbasis AI untuk menyederhanakan proses, mengotomatisasi pekerjaan, dan menciptakan hasil yang lebih efektif.</p>
-            <a href="#konsultasi" class="btn-cta">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                </svg>
-                Konsultasikan Kebutuhan Anda
-            </a>
-        </div>
-    </div>
 
     <div class="section-header">
         <h2 class="section-title">Jelajahi Layanan Kami</h2>
@@ -5884,8 +5775,6 @@
     </div>
 
     @php
-        $aboutJudul     = ($cmsAbout && $cmsAbout->judul)        ? $cmsAbout->judul        : 'Membangun Solusi AI untuk Kebutuhan Nyata';
-        $aboutDeskripsi = ($cmsAbout && $cmsAbout->deskripsi)     ? $cmsAbout->deskripsi     : 'Kami menyediakan berbagai jasa berbasis teknologi AI yang disesuaikan dengan kebutuhan setiap klien, mulai dari mendukung pekerjaan digital hingga membantu bisnis meningkatkan efisiensi, kreativitas, dan produktivitas.';
         $ceoNama        = ($cmsAbout && $cmsAbout->nama_ceo)      ? $cmsAbout->nama_ceo      : 'Hero Swaradani';
         $ceoJabatan     = ($cmsAbout && $cmsAbout->jabatan_ceo)   ? $cmsAbout->jabatan_ceo   : 'Founder & CEO · AI Solution';
         $ceoDeskripsi   = ($cmsAbout && $cmsAbout->deskripsi_ceo) ? $cmsAbout->deskripsi_ceo : 'Seorang praktisi teknologi AI berpengalaman yang berdedikasi dalam membangun solusi berbasis kecerdasan buatan yang berdampak nyata.';
@@ -5897,30 +5786,6 @@
                 : asset('storage/' . $cmsAbout->foto_ceo);
         }
     @endphp
-
-    <!-- HERO -->
-    <div class="tentang-hero-wrapper">
-        <!-- Luminous Glow, Halo, Grid & AI Radar Elements -->
-        <div class="tentang-center-glow" aria-hidden="true"></div>
-        <div class="tentang-halo-ring" aria-hidden="true"></div>
-        <div class="tentang-tech-grid" aria-hidden="true"></div>
-        
-        <div class="tentang-floating-sparks" aria-hidden="true">
-            <span class="tentang-spark spark-1"></span>
-            <span class="tentang-spark spark-2"></span>
-            <span class="tentang-spark spark-3"></span>
-            <span class="tentang-spark spark-4"></span>
-            <span class="tentang-spark spark-5"></span>
-            <span class="tentang-spark spark-6"></span>
-        </div>
-
-        <div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--cyan-neon); padding:7px 18px; background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.20); border-radius:100px; margin-bottom:28px; position:relative; z-index:2;">
-            <span style="width:7px;height:7px;border-radius:50%;background:var(--cyan-neon);box-shadow:0 0 8px var(--cyan-neon);animation:blink-dot 2s ease infinite;"></span>
-            TENTANG KAMI
-        </div>
-        <h2 style="font-family:'Plus Jakarta Sans',sans-serif;font-size:clamp(32px,4.5vw,56px);font-weight:800;line-height:1.1;letter-spacing:-1.5px;background:linear-gradient(135deg,#ffffff 0%,#a78bfa 45%,#00d4ff 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;margin-bottom:20px;position:relative;z-index:2;">{{ $aboutJudul }}</h2>
-        <p style="font-size:clamp(15px,1.8vw,18px);color:var(--white-80);line-height:1.65;max-width:620px;position:relative;z-index:2;">{{ $aboutDeskripsi }}</p>
-    </div>
 
     <!-- PROFILE -->
     <div style="text-align:center;margin-bottom:16px;position:relative;z-index:2;">
@@ -6347,83 +6212,6 @@
 </script>
 
 
-<!-- ==========================================
-     WAWASAN BISNIS SECTION
-========================================== -->
-<div class="section-divider-line"></div>
-
-<section id="wawasan" class="wawasan-section" data-scroll-offset="0">
-    <div class="wawasan-top-aurora"></div>
-    <div class="wawasan-ambient-glow"></div>
-    <div class="wawasan-ambient-glow-purple"></div>
-    <div class="wawasan-ambient-glow-center"></div>
-    <div class="wawasan-grid-mesh"></div>
-    <div style="text-align:center; max-width:700px; margin:0 auto; display:flex; flex-direction:column; align-items:center; position:relative; z-index:2;">
-        <div style="display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:var(--cyan-neon); padding:7px 18px; background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.20); border-radius:100px; margin-bottom:28px;">
-            <span style="width:7px;height:7px;border-radius:50%;background:var(--cyan-neon);box-shadow:0 0 8px var(--cyan-neon);animation:blink-dot 2s ease infinite;"></span>
-            Wawasan Bisnis
-        </div>
-        <h2 class="wawasan-title">Wawasan &amp; Inovasi AI Solution</h2>
-        <p style="font-size:clamp(16px,2vw,19px);color:var(--white-80);line-height:1.6;">Value seputar AI, perusahaan, dan perkembangan teknologi untuk membantu bisnis berkembang.</p>
-    </div>
-
-    <div class="wawasan-grid">
-        @if(isset($homepageArticles) && count($homepageArticles) > 0)
-            @foreach($homepageArticles as $article)
-            <a href="{{ route('article.detail', ['slug' => $article['slug']]) }}" class="article-card">
-                <div class="article-img-wrap">
-                    @php
-                        $articleImg = $article['image'] ? (str_starts_with($article['image'], 'http') ? $article['image'] : asset('storage/' . $article['image'])) : 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&q=80&w=600';
-                        // Card hanya ~430px: pakai thumbnail agar browser tidak men-decode foto puluhan megapiksel
-                        $articleImg = \App\Services\ImageThumbnail::url($articleImg, 900);
-                    @endphp
-                    <img src="{{ $articleImg }}" alt="{{ $article['title'] }}" class="article-img" decoding="async">
-                </div>
-                <div class="article-content">
-                    <div class="article-meta">
-                        <span class="article-category">{{ $article['category'] }}</span>
-                        @if(!empty($article['author_name']))
-                            <span class="article-author" style="font-size:12px;color:var(--text-dim, rgba(255,255,255,0.6));display:inline-flex;align-items:center;gap:4px;" title="Penulis">
-                                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
-                                {{ $article['author_name'] }}
-                            </span>
-                        @endif
-                        @php
-                            $dateStr = str_ireplace(
-                                ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],
-                                ['January','February','March','April','May','June','July','August','September','October','November','December'],
-                                $article['date']
-                            );
-                            try {
-                                $fmtDate = \Carbon\Carbon::parse($dateStr)->locale('id')->translatedFormat('d M Y');
-                            } catch (\Exception $e) {
-                                $fmtDate = $article['date'];
-                            }
-                        @endphp
-                        <span class="article-date">{{ $fmtDate }}</span>
-                    </div>
-                    <h3 class="article-title">{{ $article['title'] }}</h3>
-                    <p class="article-desc">{{ $article['summary'] }}</p>
-                    <div class="article-btn">
-                        Baca Selengkapnya
-                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
-                    </div>
-                </div>
-            </a>
-            @endforeach
-        @endif
-    </div>
-
-    <div class="wawasan-actions">
-        <a href="{{ route('articles.index') }}" class="btn-lihat-semua-artikel" id="btn-lihat-semua-artikel">
-            <span>Lihat Semua Artikel</span>
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                <line x1="5" y1="12" x2="19" y2="12"></line>
-                <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-        </a>
-    </div>
-</section>
 
 
 <!-- ==========================================
@@ -7060,7 +6848,7 @@
                     </a>
                 </li>
                 <li>
-                    <a href="/#wawasan">
+                    <a href="/wawasan">
                         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
                         Wawasan
                     </a>
@@ -7759,7 +7547,8 @@
         });
 
         // Direct URL hash visit on page load
-        if (window.location.hash) {
+        // (dilewati saat layar transisi aktif: partials.page-loader yang memposisikan halaman)
+        if (window.location.hash && !document.documentElement.classList.contains('pt-loading')) {
             window.addEventListener('DOMContentLoaded', function() {
                 setTimeout(function() {
                     let h = window.location.hash.replace(/^#/, '');
