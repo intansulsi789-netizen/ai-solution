@@ -6292,133 +6292,6 @@
 
 
 
-<!-- ==========================================
-     KONSULTASI SECTION
-========================================== -->
-<div class="section-divider-line"></div>
-<div id="kontak" style="position:relative;top:-70px;visibility:hidden;"></div>
-
-<section id="konsultasi" class="konsultasi-section">
-    <div class="section-top-aurora"></div>
-    <div class="konsultasi-bg-aurora"></div>
-    <div class="konsultasi-grid-mesh"></div>
-    <div class="konsultasi-ambient-glow-left"></div>
-    <div class="konsultasi-ambient-glow-right"></div>
-    
-    <div class="konsultasi-wrapper">
-        <!-- LEFT SIDE DECOR -->
-        <div class="konsultasi-side-decor konsultasi-side-left" aria-hidden="true">
-            <div class="konsultasi-telemetry-pill">
-                <div class="pill-dot pill-dot-cyan"></div>
-                <div class="pill-info">
-                    <span class="pill-title">AI_ADVISORY // READY</span>
-                    <span class="pill-sub">KONSULTASI AKTIF</span>
-                </div>
-            </div>
-            
-            <div class="konsultasi-eq-bars">
-                <span class="eq-bar eq-b1"></span>
-                <span class="eq-bar eq-b2"></span>
-                <span class="eq-bar eq-b3"></span>
-                <span class="eq-bar eq-b4"></span>
-                <span class="eq-bar eq-b5"></span>
-                <span class="eq-bar eq-b6"></span>
-                <span class="eq-bar eq-b7"></span>
-            </div>
-
-            <svg class="konsultasi-side-svg" viewBox="0 0 160 160" fill="none">
-                <circle cx="80" cy="80" r="64" stroke="rgba(0, 212, 255, 0.35)" stroke-width="1.5" stroke-dasharray="12 8" class="hud-ring-outer"/>
-                <path d="M40,80 A40,40 0 0,1 120,80" stroke="rgba(167, 139, 250, 0.45)" stroke-width="2" stroke-linecap="round"/>
-                <path d="M55,80 A25,25 0 0,1 105,80" stroke="rgba(0, 212, 255, 0.6)" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="80" cy="80" r="10" fill="rgba(0, 212, 255, 0.15)" stroke="rgba(0, 212, 255, 0.7)" stroke-width="1.5"/>
-                <circle cx="80" cy="80" r="4" fill="#00d4ff"/>
-                <path d="M80,80 L135,80 L155,95" stroke="rgba(0, 212, 255, 0.45)" stroke-width="1.5" stroke-dasharray="4 4"/>
-            </svg>
-        </div>
-
-        <!-- CENTER CARD -->
-        <div class="konsultasi-card">
-            <div class="konsultasi-card-corners">
-                <span class="card-corner card-corner-tl"></span>
-                <span class="card-corner card-corner-tr"></span>
-                <span class="card-corner card-corner-bl"></span>
-                <span class="card-corner card-corner-br"></span>
-            </div>
-            <div class="konsultasi-glow"></div>
-            <div class="konsultasi-lines"></div>
-            <div class="konsultasi-radar-wave">
-                <div class="radar-wave-ring"></div>
-                <div class="radar-wave-ring-2"></div>
-            </div>
-            <div class="konsultasi-content">
-                <div class="konsultasi-icon">
-                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-                        <path d="M12 11V7"></path>
-                        <path d="M9 11l3-3 3 3"></path>
-                    </svg>
-                </div>
-                @php
-                    $ctaTitle = (isset($cmsContact) && $cmsContact->judul) ? $cmsContact->judul : 'Punya Kebutuhan AI?';
-                    $ctaDesc  = (isset($cmsContact) && $cmsContact->deskripsi) ? $cmsContact->deskripsi : 'Ceritakan kebutuhan Anda kepada kami. Kami akan membantu memahami kebutuhan dan mendiskusikan solusi AI yang sesuai.';
-                    $ctaBtnText = (isset($cmsContact) && $cmsContact->teks_tombol) ? $cmsContact->teks_tombol : 'Konsultasikan Kebutuhan';
-                    $ctaBtnLink = (isset($cmsContact) && $cmsContact->link_tombol) ? $cmsContact->link_tombol : $waUrl;
-                @endphp
-                <div class="konsultasi-label">KONSULTASI</div>
-                <h2 class="konsultasi-title">{{ $ctaTitle }}</h2>
-                <p class="konsultasi-desc">{{ $ctaDesc }}</p>
-                
-                <div class="konsultasi-btn-row">
-                    <button type="button" class="konsultasi-open-btn" id="btn-open-modal-konsultasi" onclick="openKonsultasiModal()">
-                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
-                        {{ $ctaBtnText }}
-                    </button>
-
-                    <a href="{{ $ctaBtnLink }}"
-                       class="konsultasi-btn"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       id="btn-konsultasi-wa">
-                        <svg width="18" height="18" viewBox="0 0 448 512" fill="currentColor"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
-                        {{ $ctaBtnText }} via WA
-                    </a>
-                </div>
-
-                <p class="konsultasi-response-note" style="margin-top:16px;font-size:13px;line-height:1.5;color:rgba(255,255,255,0.7);display:flex;align-items:center;justify-content:center;gap:7px;text-align:center;">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;color:#00d4ff;"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-                    <span>Tim AI Solutions siap membantu kebutuhan anda 24/7 setiap saat.</span>
-                </p>
-            </div>
-        </div>
-
-        <!-- RIGHT SIDE DECOR -->
-        <div class="konsultasi-side-decor konsultasi-side-right" aria-hidden="true">
-            <div class="konsultasi-telemetry-pill pill-alt">
-                <div class="pill-dot pill-dot-purple"></div>
-                <div class="pill-info">
-                    <span class="pill-title">CHANNELS // ACTIVE</span>
-                    <span class="pill-sub">WHATSAPP &amp; FORM</span>
-                </div>
-            </div>
-
-            <svg class="konsultasi-side-svg" viewBox="0 0 160 160" fill="none">
-                <polygon points="80,18 134,49 134,111 80,142 26,111 26,49" stroke="rgba(124, 58, 237, 0.4)" stroke-width="1.5" stroke-dasharray="14 7" class="hud-hex-outer"/>
-                <circle cx="80" cy="80" r="42" stroke="rgba(0, 212, 255, 0.45)" stroke-width="1.5" stroke-dasharray="18 12" class="hud-ring-outer"/>
-                <circle cx="80" cy="80" r="10" fill="rgba(124, 58, 237, 0.18)" stroke="rgba(167, 139, 250, 0.7)" stroke-width="1.5"/>
-                <circle cx="80" cy="80" r="4" fill="#a78bfa"/>
-                <path d="M80,80 L25,80 L5,95" stroke="rgba(167, 139, 250, 0.45)" stroke-width="1.5" stroke-dasharray="4 4"/>
-            </svg>
-
-            <div class="konsultasi-response-gauge">
-                <div class="gauge-label">
-                    <span class="gauge-val">LAYANAN 24/7</span>
-                    <span class="gauge-sub">SIAP SETIAP SAAT</span>
-                </div>
-                <div class="gauge-bar"><div class="gauge-fill"></div></div>
-            </div>
-        </div>
-    </div>
-</section>
 
 <!-- ==========================================
      MODAL KONSULTASI
@@ -7684,6 +7557,47 @@
         modalKonsultasi.classList.remove('active');
         document.body.style.overflow = '';
     }
+
+    // Section Konsultasi sudah tidak ada di beranda: semua tautan #konsultasi / #kontak
+    // (menu Kontak, tombol hero, footer, CTA dari halaman lain) membuka modal formulir.
+    (function () {
+        function isKonsultasiHash(hash) {
+            return hash === '#konsultasi' || hash === '#kontak';
+        }
+
+        function closeMobileMenu() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburger = document.getElementById('hamburger-btn');
+            if (mobileMenu && mobileMenu.classList.contains('open')) {
+                mobileMenu.classList.remove('open');
+                if (hamburger) hamburger.setAttribute('aria-expanded', 'false');
+            }
+        }
+
+        // Fase capture: berjalan sebelum handler smooth-scroll beranda
+        document.addEventListener('click', function (e) {
+            if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            const link = e.target.closest('a[href]');
+            if (!link || (link.target && link.target !== '_self')) return;
+
+            let url;
+            try { url = new URL(link.href, window.location.href); } catch (err) { return; }
+            if (url.origin !== window.location.origin || url.pathname !== window.location.pathname) return;
+            if (!isKonsultasiHash(url.hash)) return;
+
+            e.preventDefault();
+            closeMobileMenu();
+            openKonsultasiModal();
+        }, true);
+
+        // Datang dari halaman lain lewat /#konsultasi atau /#kontak
+        if (isKonsultasiHash(window.location.hash)) {
+            if (history.replaceState) {
+                history.replaceState(null, '', window.location.pathname + window.location.search);
+            }
+            window.addEventListener('DOMContentLoaded', openKonsultasiModal);
+        }
+    })();
 
     // Close on backdrop click
     if (modalKonsultasi) {
