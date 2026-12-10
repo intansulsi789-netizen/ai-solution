@@ -5364,6 +5364,80 @@
                 transform: translateY(0px);
             }
         }
+
+        /* =========================================================
+           PERFORMA
+           Animasi yang mengubah filter / text-shadow / box-shadow memaksa browser
+           menggambar ulang setiap frame. Versi di bawah memakai transform/opacity
+           (dikerjakan GPU) atau dibuat statis, dengan tampilan yang hampir sama.
+           Penjedaan animasi di luar layar: lihat partials/perf.blade.php.
+           ========================================================= */
+
+        /* Judul hero baris 1: glow berdenyut (text-shadow) -> glow statis */
+        .hero-heading-line1 {
+            animation: none !important;
+            text-shadow: 0 0 30px rgba(255, 255, 255, 0.22), 0 0 60px rgba(0, 212, 255, 0.25);
+        }
+
+        /* Judul hero baris 2: tetap mengalir warnanya, tanpa drop-shadow berdenyut (filter) */
+        .hero-heading-line2 {
+            animation: hero-gradient-flow 7s linear infinite !important;
+            filter: none !important;
+        }
+
+        /* Cincin foto CEO: hue-rotate (filter) -> rotasi (transform) */
+        .profile-photo-wrap::before {
+            animation: pf-ring-spin 6s linear infinite !important;
+        }
+        @keyframes pf-ring-spin {
+            to { transform: rotate(360deg); }
+        }
+
+        /* Tablet & HP: GPU lebih lemah. Animasi dekoratif dibekukan di posisi awalnya
+           dan partikel hero disembunyikan. */
+        @media (max-width: 1024px), (hover: none) and (pointer: coarse) {
+            .hero-glow-1, .hero-glow-2, .hero-glow-3,
+            .hero-heading, .hero-heading-line2, .hero-subheading,
+            .hero-badge,
+            .ambient-glow-4, .ambient-glow-blue-left,
+            .services-ambient-glow-1, .services-ambient-glow-2,
+            .tentang-ambient-glow-1, .tentang-ambient-glow-2,
+            .section-top-aurora,
+            .partner-ambient-aura,
+            .circuit-line, .circuit-line-brown, .circuit-node-glow,
+            .flow-card.ai-center .flow-icon, .flow-arrow,
+            .profile-photo-wrap::before,
+            .konsultasi-bg-aurora, .konsultasi-glow,
+            .konsultasi-ambient-glow-left, .konsultasi-ambient-glow-right,
+            .konsultasi-side-left, .konsultasi-side-right,
+            .gauge-fill {
+                animation-play-state: paused !important;
+            }
+
+            .particle {
+                display: none !important;
+            }
+            /* backdrop-filter di HP dimatikan lewat partials/perf.blade.php */
+        }
+
+        /* Pengguna yang meminta gerakan minimal di pengaturan perangkatnya */
+        @media (prefers-reduced-motion: reduce) {
+            .hero-glow-1, .hero-glow-2, .hero-glow-3,
+            .hero-heading, .hero-heading-line2, .hero-subheading, .hero-badge,
+            .ambient-glow-4, .ambient-glow-blue-left,
+            .services-ambient-glow-1, .services-ambient-glow-2,
+            .tentang-ambient-glow-1, .tentang-ambient-glow-2,
+            .section-top-aurora, .partner-ambient-aura,
+            .circuit-line, .circuit-line-brown, .circuit-node-glow,
+            .flow-card.ai-center .flow-icon, .flow-arrow,
+            .profile-photo-wrap::before,
+            .konsultasi-bg-aurora, .konsultasi-glow,
+            .konsultasi-ambient-glow-left, .konsultasi-ambient-glow-right,
+            .konsultasi-side-left, .konsultasi-side-right,
+            .gauge-fill, .particle {
+                animation-play-state: paused !important;
+            }
+        }
     </style>
 </head>
 <body>
@@ -7696,5 +7770,6 @@
 {{-- WhatsApp Chat Widget --}}
 @include('partials.wa-widget')
 
+@include('partials.perf')
 </body>
 </html>

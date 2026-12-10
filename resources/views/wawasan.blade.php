@@ -1537,5 +1537,6 @@
     {{-- WhatsApp Chat Widget --}}
     @include('partials.wa-widget')
 
+@include('partials.perf')
 </body>
 </html>
